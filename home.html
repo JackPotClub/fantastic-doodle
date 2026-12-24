@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>zomato - VIP Channel Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf2f3;
+      --bg-shell: #fff8f8;
+      --zomato-red: #e23744;
+      --zomato-dark: #c92431;
+      --zomato-soft: #fde8ea;
+      --card-bg: #ffffff;
+      --card-border: #f3d6da;
+      --emerald-bright: #16a34a;
+      --emerald-dark: #15803d;
+      --text-dark: #1c1c1c;
+      --text-muted: #696969;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      background: var(--bg-shell);
+      padding: 0 14px 36px;
+      box-shadow: 0 0 35px rgba(226, 55, 68, 0.14);
+    }
+
+    /* Zomato Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin: 0 -14px 14px;
+      background: var(--zomato-red);
+      border-bottom: 1px solid var(--zomato-dark);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: -0.8px;
+      text-transform: lowercase;
+      line-height: 1;
+    }
+
+    .page-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--zomato-red);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(226, 55, 68, 0.08);
+    }
+
+    .vip-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--zomato-red);
+      background: var(--zomato-soft);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-box {
+      margin-top: 12px;
+      background: #fff5f6;
+      border: 1px solid #f7dce0;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #f1dce0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e23744, #16a34a);
+      transition: width 0.35s ease;
+    }
+
+    /* 2-Column Grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .channel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 15px 10px 12px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(226, 55, 68, 0.06);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .channel-card:hover {
+      border-color: var(--zomato-red);
+    }
+
+    .channel-card:active {
+      transform: scale(0.97);
+    }
+
+    .channel-card.last-odd {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .channel-card.verifying {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .channel-card.verified {
+      border-color: var(--emerald-bright);
+      background: #f0fdf4;
+    }
+
+    .tg-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(226, 55, 68, 0.24);
+    }
+
+    .channel-card.verified .tg-badge {
+      background: linear-gradient(145deg, #22c55e, var(--emerald-dark));
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.26);
+    }
+
+    .ch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .action-pill {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 11px;
+      height: 35px;
+      border-radius: 999px;
+      border: none;
+      background: var(--zomato-red);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(226, 55, 68, 0.25);
+    }
+
+    .action-pill.verifying {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .action-pill.verified {
+      background: var(--emerald-bright);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* Footer Actions */
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
+      border: none;
+      background: var(--zomato-red);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(226, 55, 68, 0.3);
+    }
+
+    .btn-primary.ready {
+      background: var(--emerald-bright);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-secondary {
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--zomato-red);
+      background: #ffffff;
+      color: var(--zomato-red);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1c1c;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <button type="button" class="icon-btn" onclick="goBackHome()" aria-label="Back">‹</button>
+      <div class="brand-logo">zomato</div>
+      <div class="page-pill" id="pageIndicator">Page 1 / 2</div>
+    </header>
+
+    <section class="hero-card">
+      <span class="vip-tag" id="userBadge">VIP Claim • ₹129</span>
+      <h1 class="hero-title">Join &amp; Verify Channels</h1>
+      <p class="hero-sub">Kisi bhi channel par tap karke join karo — back jaane par dobara join karna hoga.</p>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progressLabel">Verified: 0 / 10</span>
+          <span id="progressPct" style="color:#e23744;">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="channel-grid" id="channelGrid"></div>
+
+    <div class="footer-actions">
+      <button type="button" class="btn-secondary" id="prevPageBtn" onclick="switchPage(1)" style="display:none;">Prev Page</button>
+      <button type="button" class="btn-primary" id="nextPageBtn" onclick="handleFooterAction()">Next Page</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const PAGES = {
+      1: [
+        { id: 'p1_1', name: 'Channel 1', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
+        { id: 'p1_2', name: 'Channel 2', url: 'https://t.me/+uEka-YCC4eRlOTE1' },
+        { id: 'p1_3', name: 'Channel 3', url: 'https://t.me/+9swbyaquUmplZDFl' },
+        { id: 'p1_4', name: 'Channel 4', url: 'https://t.me/+chzf9UOFv3k5YzZl' },
+        { id: 'p1_5', name: 'Channel 5', url: 'https://t.me/+begD9A6PN59iNDRl' },
+        { id: 'p1_6', name: 'Channel 6', url: 'https://t.me/+GD4P_nATeM85NmNl' },
+        { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+V0HGeGIrhqwzNmM1' },
+        { id: 'p1_8', name: 'Channel 8', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' },
+        { id: 'p1_9', name: 'Channel 9', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+        { id: 'p1_10', name: 'Channel 10', url: 'https://t.me/+lST0hkNWjm1mNDA1' }
+      ],
+      2: [
+        { id: 'p2_1', name: 'Channel 10', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
+        { id: 'p2_2', name: 'Channel 11', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
+        { id: 'p2_3', name: 'Channel 12', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+        { id: 'p2_4', name: 'Channel 13', url: 'https://t.me/+dp4upfXe4IxkNDNl' },
+        { id: 'p2_5', name: 'Channel 14', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
+        { id: 'p2_6', name: 'Channel 15', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
+        { id: 'p2_7', name: 'Channel 16', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+        { id: 'p2_8', name: 'Channel 17', url: 'https://t.me/+_CQe6qI_awtlMjc1' },
+        { id: 'p2_9', name: 'Channel 18', url: 'https://t.me/+gKASblqWx90wYzVl' },
+        { id: 'p2_10', name: 'Channel 19', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+        { id: 'p2_11', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
+        { id: 'p2_12', name: 'Channel 20', url: 'https://t.me/+g72q9AF-m71lNTg1' },
+        { id: 'p2_13', name: 'Channel 21', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
+      ]
+    };
+
+    // Purana saved data clear kar do taaki back/refresh par firse join karna pade
+    localStorage.removeItem('rajawin_verified_channels_v2');
+
+    const savedName = localStorage.getItem('user_name');
+    const savedPrize = localStorage.getItem('claim_prize') || '129';
+    if (savedName) {
+      document.getElementById('userBadge').textContent = `${savedName} • ₹${savedPrize}`;
+    }
+
+    let currentPage = 1;
+    const verifyingIds = new Set();
+    const verifiedSet = new Set();
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2200);
+    }
+
+    function resetAllProgress() {
+      verifiedSet.clear();
+      verifyingIds.clear();
+      currentPage = 1;
+      renderPage();
+    }
+
+    function goBackHome() {
+      resetAllProgress();
+      window.location.href = 'home.html';
+    }
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        resetAllProgress();
+      }
+    });
+
+    function joinAndVerify(id, url) {
+      if (verifiedSet.has(id) || verifyingIds.has(id)) return;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      verifyingIds.add(id);
+      renderPage();
+
+      setTimeout(() => {
+        verifyingIds.delete(id);
+        verifiedSet.add(id);
+        renderPage();
+        showToast('Verified ✓');
+      }, 2200);
+    }
+
+    function isPageComplete(pageNum) {
+      return PAGES[pageNum].every(ch => verifiedSet.has(ch.id));
+    }
+
+    function switchPage(pageNum) {
+      if (pageNum === 2 && !isPageComplete(1)) {
+        showToast(`Pehle Page 1 ke sabhi ${PAGES[1].length} channels verify karo!`);
+        return;
+      }
+      currentPage = pageNum;
+      renderPage();
+    }
+
+    function handleFooterAction() {
+      if (currentPage === 1) {
+        if (!isPageComplete(1)) {
+          showToast(`Page 1 ke sabhi ${PAGES[1].length} channels join & verify karo.`);
+          return;
+        }
+        currentPage = 2;
+        renderPage();
+      } else {
+        if (!isPageComplete(2)) {
+          showToast(`Page 2 ke sabhi ${PAGES[2].length} channels join & verify karo.`);
+          return;
+        }
+        resetAllProgress();
+        showToast('Done! Starting again from Page 1...');
+      }
+    }
+
+    function renderPage() {
+      const list = PAGES[currentPage];
+      const verifiedCount = list.filter(ch => verifiedSet.has(ch.id)).length;
+      const total = list.length;
+      const pct = Math.round((verifiedCount / total) * 100);
+      const pageDone = verifiedCount === total;
+      const isOdd = total % 2 === 1;
+
+      document.getElementById('pageIndicator').textContent = `Page ${currentPage} / 2`;
+      document.getElementById('progressLabel').textContent = `Verified: ${verifiedCount} / ${total}`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.getElementById('prevPageBtn').style.display = currentPage === 2 ? 'inline-flex' : 'none';
+      const nextBtn = document.getElementById('nextPageBtn');
+      nextBtn.classList.toggle('ready', pageDone);
+      nextBtn.textContent = currentPage === 1
+        ? (pageDone ? 'Next Page →' : 'Verify Page 1 First')
+        : (pageDone ? 'Done (Restart Page 1)' : 'Verify Page 2 First');
+
+      const container = document.getElementById('channelGrid');
+      container.innerHTML = list.map((ch, idx) => {
+        const isVerified = verifiedSet.has(ch.id);
+        const isVerifying = verifyingIds.has(ch.id);
+        const oddClass = (isOdd && idx === total - 1) ? 'last-odd' : '';
+
+        let stateClass = '';
+        let btnText = 'Join';
+
+        if (isVerified) {
+          stateClass = 'verified';
+          btnText = 'Verified ✓';
+        } else if (isVerifying) {
+          stateClass = 'verifying';
+          btnText = 'Verifying...';
+        }
+
+        return `
+          <div class="channel-card ${oddClass} ${stateClass}" onclick="joinAndVerify('${ch.id}', '${ch.url}')">
+            <div class="tg-badge">${isVerified ? '✓' : (idx + 1)}</div>
+            <div class="ch-name">${ch.name}</div>
+            <button type="button" class="action-pill ${stateClass}">${btnText}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
