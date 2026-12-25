@@ -3,685 +3,530 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zomato Balance - Claim ₹129</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Telegram Web App SDK -->
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>zomato - VIP Channel Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-page: #fdf2f3;
+      --bg-shell: #fff8f8;
+      --zomato-red: #e23744;
+      --zomato-dark: #c92431;
+      --zomato-soft: #fde8ea;
+      --card-bg: #ffffff;
+      --card-border: #f3d6da;
+      --emerald-bright: #16a34a;
+      --emerald-dark: #15803d;
+      --text-dark: #1c1c1c;
+      --text-muted: #696969;
+    }
+
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: #fdf2f3;
-      color: #1c1c1c;
+    html, body {
+      width: 100%;
       min-height: 100vh;
+      background: var(--bg-page);
       display: flex;
       justify-content: center;
+      color: var(--text-dark);
+      overflow-x: hidden;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
-      background-color: #fff8f8;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 30px rgba(226, 55, 68, 0.12);
+      position: relative;
+      background: var(--bg-shell);
+      padding: 0 14px 36px;
+      box-shadow: 0 0 35px rgba(226, 55, 68, 0.14);
     }
 
-    /* Zomato Red Header */
-    .header {
-      background-color: #e23744;
-      padding: 16px 20px;
+    /* Zomato Top Bar */
+    .top-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid #c92431;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin: 0 -14px 14px;
+      background: var(--zomato-red);
+      border-bottom: 1px solid var(--zomato-dark);
     }
 
-    .brand-text {
-      font-size: 29px;
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      font-size: 26px;
       font-weight: 800;
       font-style: italic;
       color: #ffffff;
       letter-spacing: -0.8px;
       text-transform: lowercase;
-    }
-
-    .content {
-      padding: 18px 16px 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Telegram Profile Card */
-    .tg-profile-card {
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.08);
-    }
-
-    .tg-profile-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .tg-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #229ed9;
-      background: #e0f2fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
-      color: #0369a1;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .tg-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .tg-info {
-      min-width: 0;
-    }
-
-    .tg-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #1c1c1c;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tg-username {
-      font-size: 12px;
-      color: #0284c7;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tg-badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tg-badge.connected {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .reward-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(226, 55, 68, 0.08);
-      border: 1px solid #f7dce0;
-      margin-bottom: 24px;
-    }
-
-    .reward-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #e23744;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .reward-amount {
-      font-size: 46px;
-      font-weight: 800;
-      color: #1c1c1c;
       line-height: 1;
-      margin-bottom: 14px;
     }
 
-    .reward-expiry {
-      font-size: 13px;
-      color: #696969;
-      font-weight: 500;
-    }
-
-    .section-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #1c1c1c;
-      margin-bottom: 14px;
-    }
-
-    .input-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #363636;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .phone-group {
-      display: flex;
-      align-items: center;
+    .page-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
       background: #ffffff;
-      border: 2px solid #e23744;
-      border-radius: 12px;
-      overflow: hidden;
-      height: 54px;
-      margin-bottom: 12px;
-      box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.14);
-    }
-
-    .country-code {
-      padding: 0 14px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #1c1c1c;
-      border-right: 1.5px solid #e8e8e8;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-    }
-
-    .phone-input {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-size: 17px;
-      font-weight: 500;
-      color: #1c1c1c;
-      padding: 0 14px;
-      letter-spacing: 0.5px;
-      height: 100%;
-      background: transparent;
-    }
-
-    .phone-input::placeholder {
-      color: #9ca3af;
-      font-weight: 400;
-    }
-
-    .helper-text {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #696969;
-      margin-bottom: 18px;
-    }
-
-    /* Cloudflare Animated Box */
-    .cf-box {
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .cf-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cf-spinner {
-      width: 24px;
-      height: 24px;
-      border: 3px solid #f3f4f6;
-      border-top-color: #15803d;
-      border-radius: 50%;
-      animation: cfSpin 0.8s linear infinite;
-    }
-
-    @keyframes cfSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    .cf-check {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background-color: #15803d;
-      color: #ffffff;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
+      color: var(--zomato-red);
+      font-size: 11.5px;
       font-weight: 800;
-      animation: popIn 0.25s ease-out;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
     }
 
-    @keyframes popIn {
-      from { transform: scale(0.5); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+    /* Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(226, 55, 68, 0.08);
     }
 
-    .cf-status {
-      font-size: 14px;
-      font-weight: 600;
-      color: #1c1c1c;
-    }
-
-    .cf-right {
-      text-align: right;
-      line-height: 1.2;
-    }
-
-    .cf-logo {
+    .vip-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-size: 10px;
       font-weight: 800;
-      color: #1c1c1c;
-      letter-spacing: 0.5px;
-    }
-
-    .cf-cloud {
-      display: inline-block;
-      color: #f97316;
-      font-size: 16px;
-      margin-bottom: 1px;
-    }
-
-    .cf-links {
-      font-size: 9px;
-      color: #6b7280;
-      text-decoration: underline;
-    }
-
-    /* Zomato Claim Button */
-    .claim-btn {
-      width: 100%;
-      background-color: #e23744;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 15px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(226, 55, 68, 0.35);
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
-      margin-top: auto;
-    }
-
-    .claim-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .claim-btn:active:not(:disabled) {
-      transform: scale(0.98);
-      background-color: #cb202d;
-    }
-
-    .meta-note {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #696969;
-      line-height: 1.7;
-    }
-
-    .footer {
-      border-top: 1px solid #f0e0e2;
-      padding: 16px;
-      text-align: center;
-      font-size: 11px;
-      color: #696969;
-      letter-spacing: 0.6px;
-      background: #ffffff;
-    }
-
-    .footer strong {
-      font-size: 14px;
-      color: #e23744;
-      font-weight: 800;
-      margin-left: 4px;
-      letter-spacing: -0.3px;
-    }
-
-    /* Enter Your Name Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 28, 28, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 360px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      text-align: center;
-    }
-
-    .modal-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: #1c1c1c;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--zomato-red);
+      background: var(--zomato-soft);
       margin-bottom: 6px;
     }
 
-    .modal-sub {
-      font-size: 13px;
-      color: #696969;
-      margin-bottom: 16px;
+    .hero-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
     }
 
-    .modal-input {
+    .hero-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-box {
+      margin-top: 12px;
+      background: #fff5f6;
+      border: 1px solid #f7dce0;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
       width: 100%;
-      border: 1.5px solid #d1d5db;
-      border-radius: 10px;
-      padding: 13px 14px;
-      font-size: 15px;
-      color: #1c1c1c;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .modal-input:focus {
-      border-color: #e23744;
-      box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.14);
-    }
-
-    .modal-btn {
-      width: 100%;
-      background: #e23744;
-      color: #ffffff;
-      border: none;
+      height: 9px;
       border-radius: 999px;
-      padding: 13px;
-      font-size: 15px;
+      background: #f1dce0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e23744, #16a34a);
+      transition: width 0.35s ease;
+    }
+
+    /* 2-Column Grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .channel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 15px 10px 12px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(226, 55, 68, 0.06);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .channel-card:hover {
+      border-color: var(--zomato-red);
+    }
+
+    .channel-card:active {
+      transform: scale(0.97);
+    }
+
+    .channel-card.last-odd {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .channel-card.verifying {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .channel-card.verified {
+      border-color: var(--emerald-bright);
+      background: #f0fdf4;
+    }
+
+    .tg-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(226, 55, 68, 0.24);
+    }
+
+    .channel-card.verified .tg-badge {
+      background: linear-gradient(145deg, #22c55e, var(--emerald-dark));
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.26);
+    }
+
+    .ch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .action-pill {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 11px;
+      height: 35px;
+      border-radius: 999px;
+      border: none;
+      background: var(--zomato-red);
+      color: #ffffff;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(226, 55, 68, 0.25);
     }
 
-    .modal-cancel {
-      width: 100%;
-      background: transparent;
-      color: #696969;
+    .action-pill.verifying {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .action-pill.verified {
+      background: var(--emerald-bright);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* Footer Actions */
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
       border: none;
-      padding: 10px;
-      margin-top: 6px;
-      font-size: 13px;
-      font-weight: 600;
+      background: var(--zomato-red);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(226, 55, 68, 0.3);
+    }
+
+    .btn-primary.ready {
+      background: var(--emerald-bright);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-secondary {
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--zomato-red);
+      background: #ffffff;
+      color: var(--zomato-red);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
     .toast {
       position: fixed;
-      top: 18px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       background: #1c1c1c;
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
       padding: 10px 18px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 999;
       display: none;
-      z-index: 200;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
 <body>
-
-  <div class="app-container">
-    <header class="header">
-      <span class="brand-text">zomato</span>
+  <div class="app-shell">
+    <header class="top-bar">
+      <button type="button" class="icon-btn" onclick="goBackHome()" aria-label="Back">‹</button>
+      <div class="brand-logo">zomato</div>
+      <div class="page-pill" id="pageIndicator">Page 1 / 2</div>
     </header>
 
-    <main class="content">
-      <!-- Telegram User Profile Card -->
-      <div class="tg-profile-card" id="tgProfileCard">
-        <div class="tg-profile-left">
-          <div class="tg-avatar" id="tgAvatar">TG</div>
-          <div class="tg-info">
-            <div class="tg-name" id="tgName">Telegram User</div>
-            <div class="tg-username" id="tgUsername">Open inside Telegram to auto-connect</div>
-          </div>
+    <section class="hero-card">
+      <span class="vip-tag" id="userBadge">VIP Claim • ₹129</span>
+      <h1 class="hero-title">Join &amp; Verify Channels</h1>
+      <p class="hero-sub">Kisi bhi channel par tap karke join karo — back jaane par dobara join karna hoga.</p>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progressLabel">Verified: 0 / 10</span>
+          <span id="progressPct" style="color:#e23744;">0%</span>
         </div>
-        <span class="tg-badge" id="tgBadge">Telegram</span>
-      </div>
-
-      <div class="reward-card">
-        <div class="reward-label">ZOMATO BALANCE IS WAITING FOR YOU</div>
-        <div class="reward-amount">₹129</div>
-        <div class="reward-expiry">Claim within 48 hrs</div>
-      </div>
-
-      <h2 class="section-title">Verify your mobile number</h2>
-      <label class="input-label" for="mobileNumber">Mobile number</label>
-
-      <div class="phone-group">
-        <div class="country-code">+91</div>
-        <input
-          id="mobileNumber"
-          class="phone-input"
-          type="tel"
-          maxlength="10"
-          inputmode="numeric"
-          placeholder="Enter 10-digit mobile number"
-        />
-      </div>
-
-      <p class="helper-text">
-        Enter the mobile number on which you received this message. We will verify your reward claim immediately.
-      </p>
-
-      <!-- Cloudflare Animated Verification Box -->
-      <div class="cf-box">
-        <div class="cf-left">
-          <div id="cfSpinner" class="cf-spinner"></div>
-          <div id="cfCheck" class="cf-check">✓</div>
-          <span id="cfStatus" class="cf-status">Verifying...</span>
-        </div>
-        <div class="cf-right">
-          <div class="cf-cloud">☁</div>
-          <div class="cf-logo">CLOUDFLARE</div>
-          <div class="cf-links">Privacy · Help</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
+    </section>
 
-      <button id="claimBtn" class="claim-btn" onclick="handleClaimClick()" disabled>Verifying...</button>
+    <div class="channel-grid" id="channelGrid"></div>
 
-      <div class="meta-note">
-        One claim per mobile number<br />
-        This site is protected by Cloudflare.
-      </div>
-    </main>
-
-    <footer class="footer">
-      POWERED BY <strong>pine labs</strong>
-    </footer>
-  </div>
-
-  <!-- Enter Your Name Modal -->
-  <div id="nameModal" class="modal-overlay">
-    <div class="modal-card">
-      <h3 class="modal-title">Enter your name</h3>
-      <p class="modal-sub">Apna poora naam dalein ₹129 claim karne ke liye</p>
-      <input
-        id="userName"
-        class="modal-input"
-        type="text"
-        placeholder="Enter your name"
-        autocomplete="name"
-      />
-      <button class="modal-btn" onclick="submitAndRedirect()">Continue</button>
-      <button class="modal-cancel" onclick="closeNameModal()">Cancel</button>
+    <div class="footer-actions">
+      <button type="button" class="btn-secondary" id="prevPageBtn" onclick="switchPage(1)" style="display:none;">Prev Page</button>
+      <button type="button" class="btn-primary" id="nextPageBtn" onclick="handleFooterAction()">Next Page</button>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div class="toast" id="toastBox"></div>
 
   <script>
-    const mobileInput = document.getElementById("mobileNumber");
-    const nameModal = document.getElementById("nameModal");
-    const userNameInput = document.getElementById("userName");
-    const toast = document.getElementById("toast");
-    const cfSpinner = document.getElementById("cfSpinner");
-    const cfCheck = document.getElementById("cfCheck");
-    const cfStatus = document.getElementById("cfStatus");
-    const claimBtn = document.getElementById("claimBtn");
+    const PAGES = {
+      1: [
+        { id: 'p1_1', name: 'Channel 1', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
+        { id: 'p1_2', name: 'Channel 2', url: 'https://t.me/+uEka-YCC4eRlOTE1' },
+        { id: 'p1_3', name: 'Channel 3', url: 'https://t.me/+9swbyaquUmplZDFl' },
+        { id: 'p1_4', name: 'Channel 4', url: 'https://t.me/+chzf9UOFv3k5YzZl' },
+        { id: 'p1_5', name: 'Channel 5', url: 'https://t.me/+begD9A6PN59iNDRl' },
+        { id: 'p1_6', name: 'Channel 6', url: 'https://t.me/+GD4P_nATeM85NmNl' },
+        { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+V0HGeGIrhqwzNmM1' },
+        { id: 'p1_8', name: 'Channel 8', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' },
+        { id: 'p1_9', name: 'Channel 9', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+        { id: 'p1_10', name: 'Channel 10', url: 'https://t.me/+lST0hkNWjm1mNDA1' }
+      ],
+      2: [
+        { id: 'p2_1', name: 'Channel 10', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
+        { id: 'p2_2', name: 'Channel 11', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
+        { id: 'p2_3', name: 'Channel 12', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+        { id: 'p2_4', name: 'Channel 13', url: 'https://t.me/+dp4upfXe4IxkNDNl' },
+        { id: 'p2_5', name: 'Channel 14', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
+        { id: 'p2_6', name: 'Channel 15', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
+        { id: 'p2_7', name: 'Channel 16', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+        { id: 'p2_8', name: 'Channel 17', url: 'https://t.me/+_CQe6qI_awtlMjc1' },
+        { id: 'p2_9', name: 'Channel 18', url: 'https://t.me/+gKASblqWx90wYzVl' },
+        { id: 'p2_10', name: 'Channel 19', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+        { id: 'p2_11', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
+        { id: 'p2_12', name: 'Channel 20', url: 'https://t.me/+g72q9AF-m71lNTg1' },
+        { id: 'p2_13', name: 'Channel 21', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
+      ]
+    };
 
-    const tgAvatar = document.getElementById("tgAvatar");
-    const tgName = document.getElementById("tgName");
-    const tgUsername = document.getElementById("tgUsername");
-    const tgBadge = document.getElementById("tgBadge");
+    // Purana saved data clear kar do taaki back/refresh par firse join karna pade
+    localStorage.removeItem('rajawin_verified_channels_v2');
 
-    function renderTelegramUser(user) {
-      const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ").trim() || "Telegram User";
-      tgName.textContent = fullName;
-      tgUsername.textContent = user.username ? "@" + user.username : "ID: " + (user.id || "Connected");
-      tgBadge.textContent = "Connected ✓";
-      tgBadge.classList.add("connected");
-
-      if (user.photo_url) {
-        tgAvatar.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = user.photo_url;
-        img.alt = fullName;
-        img.onerror = function () {
-          tgAvatar.textContent = fullName.charAt(0).toUpperCase();
-        };
-        tgAvatar.appendChild(img);
-      } else {
-        tgAvatar.textContent = fullName.charAt(0).toUpperCase();
-      }
-
-      // Save to localStorage for next pages (home.html / success.html)
-      localStorage.setItem("user_name", fullName);
-      if (user.photo_url) localStorage.setItem("tg_photo_url", user.photo_url);
-      if (user.username) localStorage.setItem("tg_username", user.username);
-      if (user.id) localStorage.setItem("tg_user_id", String(user.id));
-
-      // Pre-fill modal input
-      userNameInput.value = fullName;
+    const savedName = localStorage.getItem('user_name');
+    const savedPrize = localStorage.getItem('claim_prize') || '129';
+    if (savedName) {
+      document.getElementById('userBadge').textContent = `${savedName} • ₹${savedPrize}`;
     }
 
-    // 1) Auto-connect when opened inside Telegram Mini App / Bot
-    if (window.Telegram && window.Telegram.WebApp) {
-      const tg = window.Telegram.WebApp;
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        renderTelegramUser(user);
-      }
+    let currentPage = 1;
+    const verifyingIds = new Set();
+    const verifiedSet = new Set();
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2200);
     }
 
-    // 2) Fallback: load previously saved Telegram profile if present
-    if (tgBadge.textContent !== "Connected ✓") {
-      const savedName = localStorage.getItem("user_name");
-      const savedPhoto = localStorage.getItem("tg_photo_url");
-      const savedUsername = localStorage.getItem("tg_username");
-      if (savedName) {
-        renderTelegramUser({
-          first_name: savedName,
-          username: savedUsername || "",
-          photo_url: savedPhoto || ""
-        });
-      }
+    function resetAllProgress() {
+      verifiedSet.clear();
+      verifyingIds.clear();
+      currentPage = 1;
+      renderPage();
     }
 
-    // Cloudflare spinner -> Success! after 1.8 seconds
-    setTimeout(function () {
-      cfSpinner.style.display = "none";
-      cfCheck.style.display = "flex";
-      cfStatus.textContent = "Success!";
-      claimBtn.disabled = false;
-      claimBtn.textContent = "Claim";
-    }, 1800);
+    function goBackHome() {
+      resetAllProgress();
+      window.location.href = 'home.html';
+    }
 
-    mobileInput.addEventListener("input", function () {
-      this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        resetAllProgress();
+      }
     });
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.style.display = "block";
-      clearTimeout(window._t);
-      window._t = setTimeout(function () {
-        toast.style.display = "none";
-      }, 2400);
+    function joinAndVerify(id, url) {
+      if (verifiedSet.has(id) || verifyingIds.has(id)) return;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      verifyingIds.add(id);
+      renderPage();
+
+      setTimeout(() => {
+        verifyingIds.delete(id);
+        verifiedSet.add(id);
+        renderPage();
+        showToast('Verified ✓');
+      }, 2200);
     }
 
-    function handleClaimClick() {
-      const mobile = mobileInput.value.trim();
-      if (mobile.length !== 10) {
-        showToast("Please enter a valid 10-digit mobile number");
-        mobileInput.focus();
+    function isPageComplete(pageNum) {
+      return PAGES[pageNum].every(ch => verifiedSet.has(ch.id));
+    }
+
+    function switchPage(pageNum) {
+      if (pageNum === 2 && !isPageComplete(1)) {
+        showToast(`Pehle Page 1 ke sabhi ${PAGES[1].length} channels verify karo!`);
         return;
       }
-      localStorage.setItem("claim_mobile", mobile);
-      nameModal.classList.add("show");
-      setTimeout(function () {
-        userNameInput.focus();
-      }, 150);
+      currentPage = pageNum;
+      renderPage();
     }
 
-    function closeNameModal() {
-      nameModal.classList.remove("show");
-    }
-
-    function submitAndRedirect() {
-      const name = userNameInput.value.trim();
-      if (!name) {
-        showToast("Please enter your name");
-        userNameInput.focus();
-        return;
+    function handleFooterAction() {
+      if (currentPage === 1) {
+        if (!isPageComplete(1)) {
+          showToast(`Page 1 ke sabhi ${PAGES[1].length} channels join & verify karo.`);
+          return;
+        }
+        currentPage = 2;
+        renderPage();
+      } else {
+        if (!isPageComplete(2)) {
+          showToast(`Page 2 ke sabhi ${PAGES[2].length} channels join & verify karo.`);
+          return;
+        }
+        resetAllProgress();
+        showToast('Done! Starting again from Page 1...');
       }
-      localStorage.setItem("user_name", name);
-      localStorage.setItem("claim_prize", "129");
-      window.location.href = "home.html";
     }
+
+    function renderPage() {
+      const list = PAGES[currentPage];
+      const verifiedCount = list.filter(ch => verifiedSet.has(ch.id)).length;
+      const total = list.length;
+      const pct = Math.round((verifiedCount / total) * 100);
+      const pageDone = verifiedCount === total;
+      const isOdd = total % 2 === 1;
+
+      document.getElementById('pageIndicator').textContent = `Page ${currentPage} / 2`;
+      document.getElementById('progressLabel').textContent = `Verified: ${verifiedCount} / ${total}`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.getElementById('prevPageBtn').style.display = currentPage === 2 ? 'inline-flex' : 'none';
+      const nextBtn = document.getElementById('nextPageBtn');
+      nextBtn.classList.toggle('ready', pageDone);
+      nextBtn.textContent = currentPage === 1
+        ? (pageDone ? 'Next Page →' : 'Verify Page 1 First')
+        : (pageDone ? 'Done (Restart Page 1)' : 'Verify Page 2 First');
+
+      const container = document.getElementById('channelGrid');
+      container.innerHTML = list.map((ch, idx) => {
+        const isVerified = verifiedSet.has(ch.id);
+        const isVerifying = verifyingIds.has(ch.id);
+        const oddClass = (isOdd && idx === total - 1) ? 'last-odd' : '';
+
+        let stateClass = '';
+        let btnText = 'Join';
+
+        if (isVerified) {
+          stateClass = 'verified';
+          btnText = 'Verified ✓';
+        } else if (isVerifying) {
+          stateClass = 'verifying';
+          btnText = 'Verifying...';
+        }
+
+        return `
+          <div class="channel-card ${oddClass} ${stateClass}" onclick="joinAndVerify('${ch.id}', '${ch.url}')">
+            <div class="tg-badge">${isVerified ? '✓' : (idx + 1)}</div>
+            <div class="ch-name">${ch.name}</div>
+            <button type="button" class="action-pill ${stateClass}">${btnText}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderPage();
   </script>
 </body>
 </html>
